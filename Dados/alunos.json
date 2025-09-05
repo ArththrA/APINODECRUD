@@ -1,0 +1,11 @@
+[
+  {
+    "nome": "Gregório",
+    "cpf": "12312312301",
+    "telefone": "123123456789",
+    "email": "greg@gmail.com",
+    "matricula": "202",
+    "aluno": "sim",
+    "escola": "ifpr"
+  }
+]
