@@ -28,10 +28,6 @@ function renderizarAlunos() {
   });
 }
 
-function salvarLocalStorage() {
-  localStorage.setItem('alunos', JSON.stringify(alunos));
-}
-
 function limparCampos() {
   inputNome.value = '';
   inputCPF.value = '';
@@ -51,7 +47,6 @@ btnSalvar.addEventListener('click', () => {
     matricula: inputMatricula.value.trim(),
   };
 
-  // Validação simples
   if (!novoAluno.nome || !novoAluno.cpf || !novoAluno.telefone || !novoAluno.email || !novoAluno.matricula) {
     alert('Por favor, preencha todos os campos.');
     return;
@@ -63,7 +58,7 @@ btnSalvar.addEventListener('click', () => {
     alunos[editIndex] = novoAluno;
   }
 
-  salvarLocalStorage();
+  localStorage.setItem('alunos', JSON.stringify(alunos));
   renderizarAlunos();
   limparCampos();
 });
@@ -86,7 +81,7 @@ listaAlunos.addEventListener('click', (e) => {
     const index = Number(e.target.dataset.index);
     if (confirm(`Deseja realmente deletar o aluno ${alunos[index].nome}?`)) {
       alunos.splice(index, 1);
-      salvarLocalStorage();
+      localStorage.setItem('alunos', JSON.stringify(alunos));
       renderizarAlunos();
       limparCampos();
     }
